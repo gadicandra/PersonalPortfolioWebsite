@@ -32,7 +32,11 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   experimental: { agentUpgrade: "security" },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Covers redirects and route handlers too, not just pages with <meta robots>.
+      { source: "/journal/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
+    ];
   },
 };
 
