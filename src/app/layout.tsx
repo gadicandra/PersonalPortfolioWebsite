@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, TikTok_Sans } from "next/font/google";
 import "./globals.css";
-import { SmoothScroll } from "@/components/providers/SmoothScroll";
-import { Nav } from "@/components/ui/Nav";
-import { SectionRail } from "@/components/ui/SectionRail";
 import { SITE_URL } from "@/lib/site";
 import { THEME_GATE } from "@/lib/theme";
 import { profile } from "@/content/profile";
@@ -95,11 +92,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <SmoothScroll>
-          <Nav />
-          <SectionRail />
-          {children}
-        </SmoothScroll>
+        {children}
       </body>
     </html>
   );

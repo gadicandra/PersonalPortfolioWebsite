@@ -1,0 +1,57 @@
+/* Journal is light-only, regardless of the portfolio's .dark toggle. */
+html:has(.journal),
+body:has(.journal) {
+  background: #fffaf3;
+  color-scheme: light;
+}
+
+.journal {
+  --bg: #fffaf3;
+  --ink: #292524;
+  font-family: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  color: #292524;
+  background:
+    radial-gradient(40rem 30rem at 0% 0%, #ffe4e6aa, transparent 60%),
+    radial-gradient(36rem 28rem at 100% 10%, #e0f2feaa, transparent 60%),
+    radial-gradient(40rem 30rem at 50% 100%, #fef9c3aa, transparent 60%),
+    #fffaf3;
+}
+
+.journal :focus-visible {
+  outline-color: #fb7185;
+  border-radius: 1rem;
+}
+
+.journal .card {
+  background: #ffffffd9;
+  border-radius: 1.75rem;
+  box-shadow: 0 1px 0 #0000000a, 0 12px 40px -18px #f43f5e40;
+  padding: 1.25rem;
+}
+
+.journal .field {
+  width: 100%;
+  background: #fffaf3;
+  border: 1.5px solid #f5e6d8;
+  border-radius: 1rem;
+  padding: 0.75rem 1rem;
+  line-height: 1.7;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.journal .field:focus {
+  outline: none;
+  border-color: #fda4af;
+  box-shadow: 0 0 0 4px #ffe4e6;
+}
+.journal .field::placeholder {
+  color: #a8a29e;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.9); opacity: 0; }
+  60% { transform: scale(1.04); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.journal .pop {
+  animation: pop 0.35s ease-out both;
+}
